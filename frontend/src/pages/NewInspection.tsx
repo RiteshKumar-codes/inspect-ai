@@ -80,6 +80,37 @@ function NewInspection() {
     handleImageUpload(file)
   }
 
+  const uploadImageToBackend = async (file: File) => {
+  const formData = new FormData()
+
+  formData.append('image', file)
+
+  const token = localStorage.getItem('token')
+
+  if (!token) {
+    throw new Error('Please log in before uploading an image.')
+  }
+
+  const response = await fetch(
+    'http://localhost:5000/api/uploads/image',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: formData,
+    }
+  )
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Image upload failed.')
+  }
+
+  return data.file
+}
+
   // 8. Submit inspection form
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()

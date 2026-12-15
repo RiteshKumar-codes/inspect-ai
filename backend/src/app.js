@@ -7,6 +7,9 @@ import rateLimit from 'express-rate-limit'
 import authRoutes from './routes/authRoutes.js'
 import protectedRoutes from './routes/protectedRoutes.js'
 import uploadRoutes from './routes/uploadRoutes.js'
+import path from 'path'
+import multer from 'multer'
+
 
 const app = express()
 
@@ -20,6 +23,8 @@ app.use(cors({
 
 // Parse JSON request bodies
 app.use(express.json())
+
+app.use('/uploads', express.static(path.resolve('uploads')))
 
 // Limit repeated authentication requests
 const authLimiter = rateLimit({

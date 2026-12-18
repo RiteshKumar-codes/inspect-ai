@@ -1,0 +1,8 @@
+/dataset/raw/*
+!/dataset/raw/README.md
+/dataset/images/
+/dataset/labels/
+/runs/
+/.venv/
+__pycache__/
+*.py[cod]
